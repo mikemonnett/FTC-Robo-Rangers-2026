@@ -15,6 +15,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -42,7 +43,7 @@ public class PedroAutonBetter extends LinearOpMode {
     private DcMotorEx launcher = null;
     private DcMotor intake = null;
     private DcMotorEx windmillMotor = null;
-    public int LAUNCHER_TARGET_VELOCITY = 1275;
+    public int LAUNCHER_TARGET_VELOCITY = 1300;
     private ElapsedTime runtime = new ElapsedTime();
 
     // Autonomous routine
@@ -80,6 +81,11 @@ public class PedroAutonBetter extends LinearOpMode {
         intake = hardwareMap.get(DcMotor.class, "intake");
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
         windmillMotor = hardwareMap.get(DcMotorEx.class, "windmillMotor");
+
+        launcher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+        launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(40, 0, 0, 12.5));
+
 
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
