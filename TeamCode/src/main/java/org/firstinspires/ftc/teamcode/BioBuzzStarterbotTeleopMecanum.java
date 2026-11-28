@@ -225,12 +225,12 @@ public class BioBuzzStarterbotTeleopMecanum extends OpMode {
          * create erratic behavior.
          */
         if (gamepad2.left_bumper) {
-            windmillMotor.setPower(0.75);
+            windmillMotor.setPower(1.0);
             intakePower += 0.5;
             intake.setPower(intakePower);
         }
         else if(gamepad2.left_trigger > 0) {
-                windmillMotor.setPower(-0.75);
+                windmillMotor.setPower(-1.0);
         } else {
             windmillMotor.setPower(0);
         }

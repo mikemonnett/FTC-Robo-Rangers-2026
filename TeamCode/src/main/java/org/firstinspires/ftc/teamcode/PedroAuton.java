@@ -75,7 +75,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
             }
             intake.setPower(0.5);
 
-            windmillMotor.setPower(0.75);
+            windmillMotor.setPower(1.0);
             runtime.reset();
             //Shoot Pollen for 5 seconds
             while (opModeIsActive() && runtime.seconds() < 5.0)

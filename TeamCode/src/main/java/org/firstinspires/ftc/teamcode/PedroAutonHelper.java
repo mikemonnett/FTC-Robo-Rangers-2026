@@ -30,8 +30,9 @@ public class PedroAutonHelper extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(62.7739, 138.7403, 85);
-    private final Pose path1 = poseFactory.of(7.328, 101.7323, 40);
+    private final Pose start = poseFactory.of(83, 8, 270);
+    private final Pose path1 = poseFactory.of(134.2766, 41.7704, 270);
+    private final Pose path1Control1 = poseFactory.of(97.2014, 49.4933, 0);
 
     private DcMotorEx launcher = null;
     private DcMotor intake = null;
@@ -61,7 +62,15 @@ public class PedroAutonHelper extends LinearOpMode {
         waitForStart();
         //schedule(autoRoutine());
 
+
         //Non-Pedro Stuff
+
+        //wait for alliance partner:
+        while (opModeIsActive() && runtime.seconds() < 5.0) {
+            follower.update(); //keeps localization accurate while stationary
+        }
+
+
         telemetry.addData("Status", "Spinning up flywheel...");
         telemetry.update();
         launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
@@ -74,7 +83,7 @@ public class PedroAutonHelper extends LinearOpMode {
         }
         intake.setPower(0.5);
 
-        windmillMotor.setPower(0.75);
+        windmillMotor.setPower(1.0);
         runtime.reset();
         //Shoot Pollen for 5 seconds
         while (opModeIsActive() && runtime.seconds() < 5.0)
@@ -107,7 +116,7 @@ public class PedroAutonHelper extends LinearOpMode {
     }
 
     public Path path1() {
-        return Paths.line(start, path1).linear(start, path1);
+        return Paths.curve(start, path1Control1, path1).linear(start, path1);
     }
 }
 
