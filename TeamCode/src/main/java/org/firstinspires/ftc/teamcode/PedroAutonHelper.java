@@ -38,7 +38,7 @@ public class PedroAutonHelper extends LinearOpMode {
     private DcMotorEx launcher = null;
     private DcMotor intake = null;
     private DcMotorEx windmillMotor = null;
-    public int LAUNCHER_TARGET_VELOCITY = 1300;
+    public int LAUNCHER_TARGET_VELOCITY = 1425;
     private ElapsedTime runtime = new ElapsedTime();
 
     // Autonomous routine
@@ -70,6 +70,9 @@ public class PedroAutonHelper extends LinearOpMode {
         //Non-Pedro Stuff
 
         //wait for alliance partner:
+        telemetry.addData("Status", "Waiting for Alliance Partner");
+        telemetry.update();
+        runtime.reset();
         while (opModeIsActive() && runtime.seconds() < 5.0) {
             follower.update(); //keeps localization accurate while stationary
         }
