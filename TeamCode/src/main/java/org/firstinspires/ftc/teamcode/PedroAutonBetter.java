@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.instant;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -13,6 +15,7 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
@@ -28,50 +31,40 @@ public class PedroAutonBetter extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(59.0106, 7.4982, 270);
-    private final Pose path1 = poseFactory.of(9.586, 8.6534, 270);
-    private final Pose path1Control1 = poseFactory.of(31.743, 38.8251, 0);
-    private final Pose point2Start = poseFactory.of(9.586, 8.6534, 270);
-    private final Pose point2 = poseFactory.of(57.5622, 114.5145, 90);
-    private final Pose point2Control1 = poseFactory.of(22.5835, 100.6481, 0);
-    private final Pose point3Start = poseFactory.of(57.5622, 114.5145, 90);
-    private final Pose point3 = poseFactory.of(58.5193, 126.8231, 90);
-    private final Pose point3Control1 = poseFactory.of(58.0834, 121.5964, 0);
-    private final Pose point4Start = poseFactory.of(58.5193, 126.8231, 90);
-    private final Pose point4 = poseFactory.of(7.1186, 112.3661, 40);
+
+
+    private final Pose start = poseFactory.of(56, 8, 270);
+    private final Pose path1 = poseFactory.of(7.9599, 7.3943, 270);
+    private final Pose path1Control1 = poseFactory.of(25.7086, 48.2872, 0);
+    private final Pose point2Start = poseFactory.of(7.9599, 7.3943, 270);
+    private final Pose point2 = poseFactory.of(60.5619, 124.1318, 90);
+    private final Pose point2Control1 = poseFactory.of(109.285, 39.649, 0);
+    private final Pose point2Control2 = poseFactory.of(43.8798, 51.4363, 0);
+    private final Pose point2Control3 = poseFactory.of(72.2786, 85.106, 0);
+    private final Pose point2Control4 = poseFactory.of(65.6966, 115.9202, 0);
+    private final Pose point3Start = poseFactory.of(60.5619, 124.1318, 270);
+    private final Pose point3 = poseFactory.of(8.2691, 115.012, 270);
 
     private DcMotorEx launcher = null;
     private DcMotor intake = null;
+    private CRServo leftIntakeServo = null;
+    private CRServo rightIntakeServo = null;
     private DcMotorEx windmillMotor = null;
-    public int LAUNCHER_TARGET_VELOCITY = 1425;
+    public int LAUNCHER_TARGET_VELOCITY = 1200;
     private ElapsedTime runtime = new ElapsedTime();
 
     // Autonomous routine
-    public Command autoRoutine1() {
+    public Command autoRoutine() {
         return sequential(
-                follow(follower, path1())
-                //follow(follower, path2()),
-                //  follow(follower, path3())
+                shootCommand(), //1st shooting
+                follow(follower, path1()), //to garden
+                intakeCommand(), //take in pollen
+                follow(follower, path2()), //to 2nd shoot position
+                shootCommand(), //2nd shooting
+                follow(follower, path3()) //to park
         );
     }
 
-    public Command autoRoutine2() {
-        return sequential(
-                follow(follower, path2())
-        );
-    }
-
-    public Command autoRoutine3() {
-        return sequential(
-                follow(follower, path3())
-        );
-    }
-
-    public Command autoRoutine4() {
-        return sequential(
-                follow(follower, path4())
-        );
-    }
 
 
     @Override
@@ -79,12 +72,14 @@ public class PedroAutonBetter extends LinearOpMode {
         Scheduler.reset();
 
         intake = hardwareMap.get(DcMotor.class, "intake");
+        leftIntakeServo = hardwareMap.get(CRServo.class, "left_intake_servo");
+        rightIntakeServo = hardwareMap.get(CRServo.class, "right_intake_servo");
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
         windmillMotor = hardwareMap.get(DcMotorEx.class, "windmillMotor");
 
         launcher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
-        launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(40, 0, 0, 12.5));
+        launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(200, 0, 0, 12.5));
 
 
         follower = Constants.create(hardwareMap);
@@ -92,152 +87,69 @@ public class PedroAutonBetter extends LinearOpMode {
         follower.update();
 
         waitForStart();
-        //schedule(autoRoutine());
 
-        //Non-Pedro Stuff
-        telemetry.addData("Status", "Spinning up flywheel...");
-        telemetry.update();
-        launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
-        runtime.reset();
-        //Spin up for 3 seconds
-        while (opModeIsActive() && runtime.seconds() < 3.0) {
-            follower.update(); //keeps localization accurate while stationary
-            telemetry.addData("Launcher Velocity", launcher.getVelocity());
-            telemetry.update();
-        }
-        intake.setPower(0.5);
-
-        windmillMotor.setPower(1.0);
-        runtime.reset();
-        //Shoot Pollen for 5 seconds
-        while (opModeIsActive() && runtime.seconds() < 5.0) {
-            follower.update(); //keeps localization accurate while stationary
-        }
-
-        launcher.setPower(0);
-        windmillMotor.setPower(0);
-        intake.setPower(0);
-
-        //Start Pedro Stuff
-        schedule(autoRoutine1());
-        while (opModeIsActive() && follower.isBusy()) {
+        schedule(autoRoutine());
+        while (opModeIsActive()) {
             follower.update();
             Scheduler.execute();
-
-            telemetry.addData("x", follower.pose().x());
-            telemetry.addData("y", follower.pose().y());
-            telemetry.addData("heading", follower.pose().heading());
-
-            if (follower.currentPath() != null) {
-                telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
-                telemetry.addData("Path number", follower.pathIndex());
-            }
-
-            telemetry.update();
-
-
-            runtime.reset();
-            intake.setPower(1.0);
-            while (opModeIsActive() && runtime.seconds() < 3.0) {
-                follower.update(); //keeps localization accurate while stationary
-            }
         }
 
-
-        runtime.reset();
-
-        intake.setPower(0);
-
-        schedule(autoRoutine2());
-        while (opModeIsActive() && follower.isBusy()) {
-            follower.update();
-            Scheduler.execute();
-
-            telemetry.addData("x", follower.pose().x());
-            telemetry.addData("y", follower.pose().y());
-            telemetry.addData("heading", follower.pose().heading());
-            if (follower.currentPath() != null) {
-                telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
-                telemetry.addData("Path number", follower.pathIndex());
-            }
-            telemetry.update();
-            telemetry.addData("Status", "Spinning up flywheel...");
-            telemetry.update();
-            launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
-            runtime.reset();
-            //Spin up for 3 seconds
-            while (opModeIsActive() && runtime.seconds() < 3.0) {
-                follower.update(); //keeps localization accurate while stationary
-                telemetry.addData("Launcher Velocity", launcher.getVelocity());
-                telemetry.update();
-            }
-
-            {
-                follower.update(); //keeps localization accurate while stationary
-            }
-        }
-
-
-        // Start Path 3 (autoRoutine3)
-        schedule(autoRoutine3());
-        Scheduler.execute();
-        while (opModeIsActive() && follower.isBusy()) {
-            follower.update();
-            Scheduler.execute();
-
-            telemetry.addData("x", follower.pose().x());
-            telemetry.addData("y", follower.pose().y());
-            telemetry.addData("heading", follower.pose().heading());
-            if (follower.currentPath() != null) {
-                telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
-                telemetry.addData("Path number", follower.pathIndex());
-            }
-
-
-        }
-        intake.setPower(0.5);
-
-        windmillMotor.setPower(1.0);
-        runtime.reset();
-        //Shoot Pollen for 5 seconds
-        while (opModeIsActive() && runtime.seconds() < 5.0) ;
-        follower.update(); //keeps localization accurate while stationary
-
-        // Start Path 3 (autoRoutine4)
-        schedule(autoRoutine4());
-        Scheduler.execute();
-        while (opModeIsActive() && follower.isBusy()) {
-            follower.update();
-            Scheduler.execute();
-
-            telemetry.addData("x", follower.pose().x());
-            telemetry.addData("y", follower.pose().y());
-            telemetry.addData("heading", follower.pose().heading());
-            if (follower.currentPath() != null) {
-                telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
-                telemetry.addData("Path number", follower.pathIndex());
-            }
-
-
-        }
     }
 
-    public Path path1 () {
+    public Path path1() {
         return Paths.curve(start, path1Control1, path1).linear(start, path1);
     }
 
-    public Path path2 () {
-        return Paths.curve(point2Start, point2Control1, point2).linear(point2Start, point2);
+    public Path path2() {
+        return Paths.curve(point2Start, point2Control1, point2Control2, point2Control3, point2Control4, point2).linear(point2Start, point2);
     }
 
-    public Path path3 () {
-        return Paths.curve(point3Start, point3Control1, point3).linear(point3Start, point3);
+    public Path path3() {
+        return Paths.line(point3Start, point3).linear(point3Start, point3);
     }
 
-    public Path path4 () {
-        return Paths.line(point4Start, point4).linear(point4Start, point4);
+    private Command shootCommand() {
+        return sequential(
+                instant(() -> {
+                    telemetry.addData("Status", "Spinning up flywheel 3 seconds...");
+                    telemetry.update();
+                    launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
+                }),
+                waitMs(3000), //spin up 3 secs
+                instant(() -> {
+                    //bring pollen
+                    telemetry.addData("Status", "Shooting 5 seconds...");
+                    telemetry.update();
+                    windmillMotor.setPower(1.0);
+                }),
+                waitMs(3000), // shoot 5 secs
+                instant(() -> {
+                    // Turn off shooter / reset servo here
+                    launcher.setPower(0);
+                    windmillMotor.setPower(0);
+                    intake.setPower(0);
+                })
+        );
     }
 
+    private Command intakeCommand() {
+        return sequential(
+                instant(() -> {
+                    telemetry.addData("Status", "Take in pollen 3 seconds...");
+                    telemetry.update();
+                    intake.setPower(1.0);
+                    leftIntakeServo.setPower(-1.0);
+                    rightIntakeServo.setPower(-1.0);
+                }),
+                waitMs(3000), //intake 3 secs
+                instant(() -> {
+                    // Turn off
+                    intake.setPower(0);
+                    leftIntakeServo.setPower(0);
+                    rightIntakeServo.setPower(0);
+                })
+        );
+    }
 
 }
 

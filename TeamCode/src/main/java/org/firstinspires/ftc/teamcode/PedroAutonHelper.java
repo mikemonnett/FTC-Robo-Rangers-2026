@@ -38,7 +38,7 @@ public class PedroAutonHelper extends LinearOpMode {
     private DcMotorEx launcher = null;
     private DcMotor intake = null;
     private DcMotorEx windmillMotor = null;
-    public int LAUNCHER_TARGET_VELOCITY = 1425;
+    public int LAUNCHER_TARGET_VELOCITY = 1200;
     private ElapsedTime runtime = new ElapsedTime();
 
     // Autonomous routine
@@ -57,7 +57,7 @@ public class PedroAutonHelper extends LinearOpMode {
         windmillMotor = hardwareMap.get(DcMotorEx.class, "windmillMotor");
 
         launcher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(40, 0, 0, 12.5));
+        launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(200, 0, 0, 12.5));
 
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
