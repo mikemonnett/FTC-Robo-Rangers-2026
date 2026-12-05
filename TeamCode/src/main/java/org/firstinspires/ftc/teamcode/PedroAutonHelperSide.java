@@ -22,7 +22,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "PedroAutonSafe", group = "Autonomous")
+@Autonomous(name = "PedroAutonHelperSide", group = "Autonomous")
 public class PedroAutonHelperSide extends LinearOpMode {
 
 
