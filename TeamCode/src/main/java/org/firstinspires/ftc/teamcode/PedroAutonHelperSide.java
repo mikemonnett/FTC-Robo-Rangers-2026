@@ -30,8 +30,10 @@ public class PedroAutonHelperSide extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(12.5455, 11.4938, 230);
-    private final Pose path1 = poseFactory.of(10.5802, 98.8889, 240);
+    private final Pose start = poseFactory.of(20.1883, 11.0571, 235);
+    private final Pose path1 = poseFactory.of(5.9946, 98.6705, 235);
+    private final Pose path1Control1 = poseFactory.of(25.051, 37.4009, 0);
+
 
     private DcMotorEx launcher = null;
     private DcMotor intake = null;
@@ -77,7 +79,7 @@ public class PedroAutonHelperSide extends LinearOpMode {
     }
 
     public Path path1() {
-        return Paths.line(start, path1).linear(start, path1);
+        return Paths.curve(start, path1Control1, path1).linear(start, path1);
     }
 
     private Command shootCommand() {

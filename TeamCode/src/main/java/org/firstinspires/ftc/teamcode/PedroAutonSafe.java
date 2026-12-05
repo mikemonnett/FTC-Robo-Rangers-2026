@@ -38,6 +38,7 @@ public class PedroAutonSafe extends LinearOpMode {
     private final Pose point2Control1 = poseFactory.of(29.6102, 29.8369, 0);
     private final Pose point3Start = poseFactory.of(55.6424, 8.43, 270);
     private final Pose point3 = poseFactory.of(10.4822, 101.956, 270);
+    private final Pose point3Control1 = poseFactory.of(12.4548, 29.3588, 0);
 
     private DcMotorEx launcher = null;
     private DcMotor intake = null;
@@ -95,9 +96,8 @@ public class PedroAutonSafe extends LinearOpMode {
     }
 
     public Path path3() {
-        return Paths.line(point3Start, point3).linear(point3Start, point3);
+        return Paths.curve(point3Start, point3Control1, point3).linear(point3Start, point3);
     }
-
 
     private Command shootCommand() {
         return sequential(
