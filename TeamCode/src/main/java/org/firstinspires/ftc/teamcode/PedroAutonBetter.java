@@ -31,19 +31,17 @@ public class PedroAutonBetter extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-
-
     private final Pose start = poseFactory.of(56, 8, 270);
     private final Pose path1 = poseFactory.of(7.9599, 7.3943, 270);
     private final Pose path1Control1 = poseFactory.of(25.7086, 48.2872, 0);
     private final Pose point2Start = poseFactory.of(7.9599, 7.3943, 270);
-    private final Pose point2 = poseFactory.of(60.5619, 124.1318, 90);
+    private final Pose point2 = poseFactory.of(58.1599, 117.7993, 90);
     private final Pose point2Control1 = poseFactory.of(109.285, 39.649, 0);
     private final Pose point2Control2 = poseFactory.of(43.8798, 51.4363, 0);
     private final Pose point2Control3 = poseFactory.of(72.2786, 85.106, 0);
-    private final Pose point2Control4 = poseFactory.of(65.6966, 115.9202, 0);
-    private final Pose point3Start = poseFactory.of(60.5619, 124.1318, 270);
-    private final Pose point3 = poseFactory.of(8.2691, 115.012, 270);
+    private final Pose point2Control4 = poseFactory.of(68.3169, 102.1633, 0);
+    private final Pose point3Start = poseFactory.of(58.1599, 117.7993, 90);
+    private final Pose point3 = poseFactory.of(9.5793, 103.4387, 90);
 
     private DcMotorEx launcher = null;
     private DcMotor intake = null;
@@ -96,6 +94,9 @@ public class PedroAutonBetter extends LinearOpMode {
 
     }
 
+
+
+
     public Path path1() {
         return Paths.curve(start, path1Control1, path1).linear(start, path1);
     }
@@ -138,8 +139,8 @@ public class PedroAutonBetter extends LinearOpMode {
                     telemetry.addData("Status", "Take in pollen 3 seconds...");
                     telemetry.update();
                     intake.setPower(1.0);
-                    leftIntakeServo.setPower(-1.0);
-                    rightIntakeServo.setPower(-1.0);
+                    leftIntakeServo.setPower(1.0);
+                    rightIntakeServo.setPower(1.0);
                 }),
                 waitMs(3000), //intake 3 secs
                 instant(() -> {
