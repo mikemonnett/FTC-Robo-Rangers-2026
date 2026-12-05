@@ -29,20 +29,20 @@ public class PedroAutonBetterPlus extends LinearOpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(56, 8, 270);
-    private final Pose path1 = poseFactory.of(10.7986, 4.5556, 270);
+    private final Pose path1 = poseFactory.of(10.7986, 7.3943, 270);
     private final Pose path1Control1 = poseFactory.of(25.7086, 48.2872, 0);
-    private final Pose point2Start = poseFactory.of(10.7986, 4.5556, 270);
+    private final Pose point2Start = poseFactory.of(10.7986, 7.3943, 270);
     private final Pose point2 = poseFactory.of(60.7803, 133.5215, 90);
     private final Pose point2Control1 = poseFactory.of(9.9293, 56.4631, 0);
     private final Pose point2Control2 = poseFactory.of(62.004, 75.4564, 0);
     private final Pose point2Control3 = poseFactory.of(0, 97.3344, 0);
     private final Pose point3Start = poseFactory.of(60.7803, 133.5215, 90);
-    private final Pose point3 = poseFactory.of(46.2659, 134.4744, 90);
+    private final Pose point3 = poseFactory.of(48.0128, 132.7275, 90);
     private final Pose point3Control1 = poseFactory.of(53.0645, 121.0201, 0);
-    private final Pose point4Start = poseFactory.of(46.2659, 134.4744, 90);
-    private final Pose point4 = poseFactory.of(57.996, 134.8441, 90);
+    private final Pose point4Start = poseFactory.of(48.0128, 132.7275, 90);
+    private final Pose point4 = poseFactory.of(58.2144, 133.9706, 90);
     private final Pose point4Control1 = poseFactory.of(51.5908, 118.8329, 0);
-    private final Pose point5Start = poseFactory.of(57.996, 134.8441, 90);
+    private final Pose point5Start = poseFactory.of(58.2144, 133.9706, 90);
     private final Pose point5 = poseFactory.of(10.1382, 115.6329, 90);
 
 
